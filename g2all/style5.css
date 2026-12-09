@@ -1,0 +1,137 @@
+html {
+    background-image: none !important;
+    background-color: #080809 !important;
+    color: #ffffff;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Pantalla completamente blanca durante la carga */
+html.page-loading,
+html.page-loading body {
+    background: #ffffff !important;
+}
+
+html.page-loading body {
+    visibility: hidden;
+}
+
+body {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #080809;
+    background-image:
+        linear-gradient(
+            90deg,
+            #080809 0%,
+            rgba(8, 8, 9, 0.85) 8%,
+            rgba(8, 8, 9, 0) 22%,
+            rgba(8, 8, 9, 0) 78%,
+            rgba(8, 8, 9, 0.85) 92%,
+            #080809 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(145, 18, 41, 0.34) 0%,
+            rgba(120, 14, 34, 0.24) 4.5%,
+            rgba(90, 11, 26, 0.14) 9%,
+            rgba(55, 7, 16, 0.06) 13.5%,
+            rgba(25, 4, 9, 0.02) 17%,
+            rgba(8, 8, 9, 0) 20%
+        );
+    background-position: center top;
+    background-repeat: no-repeat;
+    color: white;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    left: 50%;
+    -webkit-transform: translateX(-50%);
+    transform: translateX(-50%);
+    bottom: 120px;
+    width: 520px;
+    height: 420px;
+    background: radial-gradient(
+        ellipse,
+        rgba(145, 18, 41, 0.34) 0%,
+        rgba(120, 14, 34, 0.24) 22%,
+        rgba(90, 11, 26, 0.14) 42%,
+        rgba(55, 7, 16, 0.06) 62%,
+        rgba(25, 4, 9, 0.02) 80%,
+        rgba(8, 8, 9, 0) 100%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+.brand-wrap {
+    position: fixed;
+    bottom: 280px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    width: fit-content;
+    height: fit-content;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.brand-mark {
+    display: block;
+    object-fit: contain;
+
+    -webkit-filter:
+        drop-shadow(0 3px 3px rgba(0, 0, 0, 0.95))
+        drop-shadow(0 6px 8px rgba(0, 0, 0, 0.85));
+
+    filter:
+        drop-shadow(0 3px 3px rgba(0, 0, 0, 0.95))
+        drop-shadow(0 6px 8px rgba(0, 0, 0, 0.85));
+}
+
+h1 {
+    position: relative;
+    z-index: 1;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-weight: normal;
+    letter-spacing: 0;
+    text-shadow: 0.1em 0.1em 0.2em black;
+    font-size: 25px;
+    color: white;
+}
+
+#msgs {
+    position: relative;
+    z-index: 1;
+    font-size: 30px;
+    font-weight: normal;
+}
+
+a {
+    text-decoration: none;
+}
+
+hr {
+    position: relative;
+    z-index: 1;
+    width: 92%;
+    margin-left: auto;
+    margin-right: auto;
+    border: 0;
+    height: 1px;
+    background: linear-gradient(
+        to right,
+        transparent,
+        #76202f,
+        #b52b43,
+        #76202f,
+        transparent
+    );
+}
