@@ -273,10 +273,10 @@ hr {
             );
     }
 
-    /* Mostrar más de waves.svg en móvil */
+    /* Subir waves.svg para que se vea más arriba como en PC/consola */
     body::before {
-        background-size: contain;
-        background-position: center center;
+        background-size: 130% auto;
+        background-position: center 22%;
         opacity: 1;
     }
 
