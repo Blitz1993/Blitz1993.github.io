@@ -313,7 +313,7 @@ hr {
     }
 
     /* Cuadrícula pareja de 4 columnas estable incluso tras load_menu() */
-    #menu {
+    #menu:not([style*="display: none"]) {
         display: grid !important;
         grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
         gap: 3px !important;
