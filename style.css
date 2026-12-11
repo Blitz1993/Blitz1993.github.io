@@ -364,7 +364,7 @@ hr {
         width: calc(50% - 1.5px) !important;
     }
 
-    /* Botón verde más abajo */
+    /* Más separación entre Restore Host y el botón verde */
     .btn-onln {
         grid-column: 1 / -1;
         grid-row: 5;
@@ -374,7 +374,7 @@ hr {
         height: auto !important;
         min-height: 22px;
         padding: 4px 10px !important;
-        margin: 22px 0 0 0 !important;
+        margin: 46px 0 0 0 !important;
         font-size: 7.5px !important;
         white-space: normal !important;
         line-height: 1.2 !important;
@@ -413,7 +413,7 @@ hr {
         margin-right: 3px !important;
     }
 
-    /* Créditos más separados debajo del botón verde */
+    /* Más separación entre el botón verde y los créditos */
     body > h1:last-of-type,
     #menu > h1:last-of-type {
         grid-column: 1 / -1;
@@ -422,7 +422,7 @@ hr {
         width: 100%;
         box-sizing: border-box;
         padding: 4px 6px;
-        margin: 28px 0 0 0 !important;
+        margin: 56px 0 0 0 !important;
         font-size: 8px !important;
         line-height: 1.25;
         white-space: normal;
