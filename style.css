@@ -273,10 +273,10 @@ hr {
             );
     }
 
-    /* Subir waves.svg para que se vea más arriba como en PC/consola */
+    /* Ondas completas sin ampliar, desplazadas más arriba */
     body::before {
-        background-size: 130% auto;
-        background-position: center 22%;
+        background-size: contain;
+        background-position: center 18%;
         opacity: 1;
     }
 
