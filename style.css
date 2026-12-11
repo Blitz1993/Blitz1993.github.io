@@ -252,6 +252,25 @@ hr {
         min-height: 100dvh;
         padding: 4px 6px 24px 6px;
         text-align: center;
+        background-image:
+            linear-gradient(
+                90deg,
+                #080809 0%,
+                rgba(8, 8, 9, 0.85) 8%,
+                rgba(8, 8, 9, 0) 22%,
+                rgba(8, 8, 9, 0) 78%,
+                rgba(8, 8, 9, 0.85) 92%,
+                #080809 100%
+            ),
+            linear-gradient(
+                180deg,
+                rgba(155, 20, 45, 0.48) 0%,
+                rgba(130, 16, 37, 0.34) 1.6%,
+                rgba(95, 12, 28, 0.20) 3.2%,
+                rgba(58, 8, 17, 0.09) 4.8%,
+                rgba(26, 4, 10, 0.03) 6.2%,
+                rgba(8, 8, 9, 0) 7.5%
+            );
     }
 
     /* Fondo */
@@ -283,7 +302,7 @@ hr {
         margin: 2px auto 4px auto !important;
     }
 
-    /* "Select Your Firmware" más pequeño y proporcionado */
+    /* "Select Your Firmware" */
     h1 {
         max-width: 100%;
         font-size: 8.5px !important;
@@ -292,30 +311,76 @@ hr {
         text-align: center;
     }
 
-    /* Botones más juntos y compactos */
+    /* Contenedor de botones: 4 arriba, 2 abajo, 1 abajo y verde más abajo */
+    #menu {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        max-width: 340px;
+        margin: 0 auto;
+    }
+
+    #menu > h1:first-child {
+        flex: 0 0 100%;
+    }
+
+    #menu > br {
+        display: none;
+    }
+
+    /* Botones compactos y más juntos */
     .btn {
         box-sizing: border-box;
         width: auto !important;
-        min-width: 96px;
-        max-width: 128px !important;
-        height: 24px;
-        padding: 0 6px;
-        margin: 1.5px 2px !important;
-        font-size: 8.5px !important;
+        min-width: 68px;
+        max-width: 105px !important;
+        height: 22px;
+        padding: 0 5px;
+        margin: 1px 1.5px !important;
+        font-size: 7.5px !important;
         line-height: 1.1;
         white-space: nowrap;
     }
 
-    /* Botón de donaciones */
+    /* Forzar 4 en la primera fila, 2 en la segunda y 1 en la tercera */
+    #menu > .btn:nth-of-type(-n+4),
+    #menu > a:nth-of-type(-n+4) > .btn {
+        flex: 0 0 calc(25% - 3px);
+        min-width: 0;
+        max-width: none !important;
+    }
+
+    #menu > a:nth-of-type(5),
+    #menu > a:nth-of-type(6) {
+        flex: 0 0 calc(36% - 3px);
+        display: flex;
+        justify-content: center;
+    }
+
+    #menu > a:nth-of-type(5) > .btn,
+    #menu > a:nth-of-type(6) > .btn {
+        width: 100% !important;
+        max-width: 110px !important;
+    }
+
+    #menu > .btn:nth-of-type(2) {
+        flex: 0 0 100%;
+        max-width: 110px !important;
+        margin-top: 2px !important;
+    }
+
+    /* Botón de donaciones más abajo */
     .btn-onln {
+        flex: 0 0 auto !important;
         width: auto !important;
         max-width: 92vw !important;
         height: auto !important;
-        min-height: 24px;
+        min-height: 22px;
         padding: 4px 10px !important;
-        margin-top: 8px !important;
-        margin-bottom: 12px !important;
-        font-size: 8px !important;
+        margin-top: 20px !important;
+        margin-bottom: 0 !important;
+        font-size: 7.5px !important;
         white-space: normal !important;
         line-height: 1.2 !important;
     }
@@ -326,14 +391,15 @@ hr {
         margin-right: 3px !important;
     }
 
-    /* Créditos inferiores */
+    /* Créditos más separados debajo del botón verde */
     body > h1:last-of-type,
     #menu > h1:last-of-type {
+        flex: 0 0 100%;
         position: static;
         width: 100%;
         box-sizing: border-box;
         padding: 4px 6px;
-        margin-top: 18px !important;
+        margin-top: 28px !important;
         margin-bottom: 0 !important;
         font-size: 8px !important;
         line-height: 1.25;
