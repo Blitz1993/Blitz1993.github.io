@@ -273,10 +273,10 @@ hr {
             );
     }
 
-    /* Ondas completas sin ampliar, desplazadas más arriba */
+    /* Ondas completas subidas hasta la altura de 9.00 FW GoldHEN y 9.00 FW v3.0 */
     body::before {
         background-size: contain;
-        background-position: center 18%;
+        background-position: center 5%;
         opacity: 1;
     }
 
