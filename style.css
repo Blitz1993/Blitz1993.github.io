@@ -302,22 +302,22 @@ hr {
         margin: 2px auto 4px auto !important;
     }
 
-    /* "Select Your Firmware" */
-    h1 {
+    /* "Select Your Firmware" más pequeño que el resto */
+    #menu > h1:first-child {
         max-width: 100%;
-        font-size: 8.5px !important;
-        line-height: 1.15;
-        margin: 3px 0 !important;
+        font-size: 6.5px !important;
+        line-height: 1.1;
+        margin: 3px 0 4px 0 !important;
         text-align: center;
     }
 
-    /* Contenedor de botones: 4 arriba, 2 abajo, 1 abajo y verde más abajo */
+    /* Contenedor de botones alineado y compacto */
     #menu {
         display: flex;
         flex-wrap: wrap;
         justify-content: center;
         align-items: center;
-        max-width: 340px;
+        max-width: 330px;
         margin: 0 auto;
     }
 
@@ -329,45 +329,29 @@ hr {
         display: none;
     }
 
-    /* Botones compactos y más juntos */
-    .btn {
+    /* Todos los botones normales con el mismo tamaño y alineación vertical */
+    #menu .btn:not(.btn-onln) {
         box-sizing: border-box;
+        flex: 0 0 calc(33.333% - 6px);
         width: auto !important;
-        min-width: 68px;
-        max-width: 105px !important;
-        height: 22px;
-        padding: 0 5px;
-        margin: 1px 1.5px !important;
-        font-size: 7.5px !important;
-        line-height: 1.1;
-        white-space: nowrap;
-    }
-
-    /* Forzar 4 en la primera fila, 2 en la segunda y 1 en la tercera */
-    #menu > .btn:nth-of-type(-n+4),
-    #menu > a:nth-of-type(-n+4) > .btn {
-        flex: 0 0 calc(25% - 3px);
         min-width: 0;
-        max-width: none !important;
+        max-width: 102px !important;
+        height: 22px;
+        padding: 0 4px;
+        margin: 2px 3px !important;
+        vertical-align: middle;
+        font-size: 7.5px !important;
+        line-height: 22px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
-    #menu > a:nth-of-type(5),
-    #menu > a:nth-of-type(6) {
-        flex: 0 0 calc(36% - 3px);
-        display: flex;
-        justify-content: center;
-    }
-
-    #menu > a:nth-of-type(5) > .btn,
-    #menu > a:nth-of-type(6) > .btn {
-        width: 100% !important;
-        max-width: 110px !important;
-    }
-
+    /* 7.º botón (Restore Host) centrado en su propia fila */
     #menu > .btn:nth-of-type(2) {
-        flex: 0 0 100%;
-        max-width: 110px !important;
-        margin-top: 2px !important;
+        flex: 0 0 calc(33.333% - 6px);
+        margin-left: calc(33.333% + 3px) !important;
+        margin-right: calc(33.333% + 3px) !important;
     }
 
     /* Botón de donaciones más abajo */
@@ -378,7 +362,7 @@ hr {
         height: auto !important;
         min-height: 22px;
         padding: 4px 10px !important;
-        margin-top: 20px !important;
+        margin-top: 22px !important;
         margin-bottom: 0 !important;
         font-size: 7.5px !important;
         white-space: normal !important;
@@ -399,7 +383,7 @@ hr {
         width: 100%;
         box-sizing: border-box;
         padding: 4px 6px;
-        margin-top: 28px !important;
+        margin-top: 30px !important;
         margin-bottom: 0 !important;
         font-size: 8px !important;
         line-height: 1.25;
