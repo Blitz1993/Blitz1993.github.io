@@ -1,3 +1,8 @@
+html,
+body {
+    touch-action: manipulation;
+}
+
 html {
     background-image: none !important;
     background-color: #080809 !important;
@@ -428,5 +433,37 @@ hr {
         line-height: 1.25;
         white-space: normal;
         text-align: center;
+    }
+}
+
+/* En móvil: si se gira a horizontal, muestra aviso */
+@media screen and (max-width: 600px) and (orientation: landscape) {
+    body::after {
+        content: "Gira el dispositivo a vertical";
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #080809;
+        color: #ffffff;
+        font-size: 14px;
+    }
+}
+
+/* En PC / PS4: si se gira a vertical, muestra aviso */
+@media screen and (min-width: 601px) and (orientation: portrait) {
+    body::after {
+        content: "Gira el dispositivo a horizontal";
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #080809;
+        color: #ffffff;
+        font-size: 18px;
     }
 }
