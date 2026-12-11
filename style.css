@@ -312,8 +312,9 @@ hr {
         text-align: center;
     }
 
-    /* Cuadrícula pareja de 4 columnas estable al volver con Return */
+    /* Cuadrícula pareja de 4 columnas estable incluso tras load_menu() */
     #menu {
+        display: grid !important;
         grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
         gap: 3px !important;
         max-width: 340px;
