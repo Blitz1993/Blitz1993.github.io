@@ -304,6 +304,7 @@ hr {
 
     /* "Select Your Firmware" más pequeño que el resto */
     #menu > h1:first-child {
+        grid-column: 1 / -1;
         max-width: 100%;
         font-size: 6.5px !important;
         line-height: 1.1;
@@ -311,59 +312,69 @@ hr {
         text-align: center;
     }
 
-    /* Contenedor de botones alineado y compacto */
+    /* Cuadrícula pareja de 4 columnas para alinear todo sin desorden */
     #menu {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        align-items: center;
-        max-width: 330px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 3px;
+        max-width: 340px;
         margin: 0 auto;
-    }
-
-    #menu > h1:first-child {
-        flex: 0 0 100%;
+        align-items: center;
     }
 
     #menu > br {
         display: none;
     }
 
-    /* Todos los botones normales con el mismo tamaño y alineación vertical */
+    #menu > a {
+        display: contents;
+    }
+
+    /* Todos los botones naranjas y azules del mismo tamaño y parejos */
     #menu .btn:not(.btn-onln) {
         box-sizing: border-box;
-        flex: 0 0 calc(33.333% - 6px);
-        width: auto !important;
-        min-width: 0;
-        max-width: 102px !important;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
         height: 22px;
         padding: 0 4px;
-        margin: 2px 3px !important;
-        vertical-align: middle;
-        font-size: 7.5px !important;
+        margin: 0 !important;
+        font-size: 7.2px !important;
         line-height: 22px;
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
     }
 
-    /* 7.º botón (Restore Host) centrado en su propia fila */
-    #menu > .btn:nth-of-type(2) {
-        flex: 0 0 calc(33.333% - 6px);
-        margin-left: calc(33.333% + 3px) !important;
-        margin-right: calc(33.333% + 3px) !important;
+    /* Fila 1: 4 botones (GoldHEN Multi FW, 5.05 FW v2.5, 6.72 FW GoldHEN, 6.72 FW v3.0) */
+    #menu > .btn:nth-of-type(1) { grid-column: 1; grid-row: 2; }
+    #menu > .btn:nth-of-type(2) { grid-column: 2; grid-row: 2; }
+    #menu > a:nth-of-type(1) > .btn { grid-column: 3; grid-row: 2; }
+    #menu > a:nth-of-type(2) > .btn { grid-column: 4; grid-row: 2; }
+
+    /* Fila 2: 2 botones centrados (9.00 FW GoldHEN, 9.00 FW v3.0) */
+    #menu > a:nth-of-type(3) > .btn { grid-column: 2; grid-row: 3; }
+    #menu > a:nth-of-type(4) > .btn { grid-column: 3; grid-row: 3; }
+
+    /* Fila 3: 1 botón centrado (Restore Host) */
+    #menu > .btn:nth-of-type(3) {
+        grid-column: 2 / 4;
+        grid-row: 4;
+        justify-self: center;
+        width: calc(50% - 1.5px) !important;
     }
 
-    /* Botón de donaciones más abajo */
+    /* Botón verde más abajo */
     .btn-onln {
-        flex: 0 0 auto !important;
+        grid-column: 1 / -1;
+        grid-row: 5;
+        justify-self: center;
         width: auto !important;
         max-width: 92vw !important;
         height: auto !important;
         min-height: 22px;
         padding: 4px 10px !important;
-        margin-top: 22px !important;
-        margin-bottom: 0 !important;
+        margin: 22px 0 0 0 !important;
         font-size: 7.5px !important;
         white-space: normal !important;
         line-height: 1.2 !important;
@@ -378,13 +389,13 @@ hr {
     /* Créditos más separados debajo del botón verde */
     body > h1:last-of-type,
     #menu > h1:last-of-type {
-        flex: 0 0 100%;
+        grid-column: 1 / -1;
+        grid-row: 6;
         position: static;
         width: 100%;
         box-sizing: border-box;
         padding: 4px 6px;
-        margin-top: 30px !important;
-        margin-bottom: 0 !important;
+        margin: 28px 0 0 0 !important;
         font-size: 8px !important;
         line-height: 1.25;
         white-space: normal;
