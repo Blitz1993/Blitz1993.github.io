@@ -250,7 +250,7 @@ hr {
     body {
         box-sizing: border-box;
         min-height: 100dvh;
-        padding: 10px 6px 28px 6px;
+        padding: 16px 6px 24px 6px;
         text-align: center;
     }
 
@@ -260,19 +260,19 @@ hr {
         background-position: center center;
     }
 
-    /* Título superior centrado entre el inicio de la página y el hr */
+    /* Título / descripción superior centrado antes del hr */
     #msgs.page-title,
     #msgs {
         display: flex;
         align-items: center;
         justify-content: center;
-        min-height: 34px;
+        min-height: 28px;
         width: 100%;
         max-width: 100%;
         box-sizing: border-box;
-        font-size: 11px !important;
-        line-height: 1.25;
-        margin: 4px auto 6px auto !important;
+        font-size: 9px !important;
+        line-height: 1.2;
+        margin: 8px auto 8px auto !important;
         padding: 2px 4px;
         white-space: normal;
         text-align: center;
@@ -280,48 +280,63 @@ hr {
 
     hr {
         width: 94%;
-        margin: 4px auto 6px auto !important;
+        margin: 6px auto 10px auto !important;
     }
 
-    /* Títulos secundarios */
+    /* Títulos secundarios ("Select Your Firmware") */
     h1 {
         max-width: 100%;
-        font-size: 11px;
-        line-height: 1.25;
-        margin: 4px 0 !important;
+        font-size: 11px !important;
+        line-height: 1.2;
+        margin: 6px 0 !important;
         text-align: center;
     }
 
-    /* Botones más compactos en móvil */
+    /* Botones compactos y proporcionados */
     .btn {
         box-sizing: border-box;
-        width: calc(50vw - 14px) !important;
-        max-width: 150px !important;
-        min-width: 0;
-        height: 28px;
-        padding: 0 4px;
+        width: auto !important;
+        min-width: 112px;
+        max-width: 145px !important;
+        height: 26px;
+        padding: 0 8px;
         margin: 3px !important;
-        font-size: 10px;
+        font-size: 9px !important;
         line-height: 1.1;
         white-space: nowrap;
     }
 
-    /* Espacio normal alrededor de @GamerHack93 */
-    a[href*="twitter.com/GamerHack93"] {
-        margin-left: 3px !important;
-        margin-right: 3px !important;
+    /* Botón de donaciones ajustado para que el texto no se salga */
+    .btn-onln {
+        width: auto !important;
+        max-width: 92vw !important;
+        height: auto !important;
+        min-height: 26px;
+        padding: 5px 10px !important;
+        margin-top: 10px !important;
+        margin-bottom: 14px !important;
+        font-size: 8.5px !important;
+        white-space: normal !important;
+        line-height: 1.2 !important;
     }
 
-    /* Créditos inferiores */
+    /* Espacio normal alrededor de @GamerHack93 */
+    a[href*="twitter.com/GamerHack93"] {
+        margin-left: 4px !important;
+        margin-right: 4px !important;
+    }
+
+    /* Créditos más separados debajo del último botón */
     body > h1:last-of-type,
     #menu > h1:last-of-type {
         position: static;
         width: 100%;
         box-sizing: border-box;
         padding: 4px 6px;
-        margin: 10px 0 0 0 !important;
-        font-size: 9px !important;
-        line-height: 1.25;
+        margin-top: 22px !important;
+        margin-bottom: 0 !important;
+        font-size: 8.5px !important;
+        line-height: 1.3;
         white-space: normal;
         text-align: center;
     }
