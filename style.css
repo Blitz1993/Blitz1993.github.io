@@ -284,20 +284,15 @@ hr {
         opacity: 1;
     }
 
-    body > h1 {
-        font-size: 9px !important;
-        line-height: 1.2;
-        margin: 4px auto !important;
+    body > h1:first-of-type {
+        font-size: 8.5px !important;
+        line-height: 1.2 !important;
+        margin: 4px auto 3px auto !important;
         padding: 0 4px;
     }
 
-    body > br {
-        display: none;
-    }
-
     #msgs.page-title,
-    #msgs,
-    h1#msgs {
+    #msgs {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -305,12 +300,16 @@ hr {
         width: 100%;
         max-width: 100%;
         box-sizing: border-box;
-        font-size: 8.5px !important;
-        line-height: 1.1;
-        margin: 6px auto !important;
-        padding: 0 4px;
+        font-size: 9px !important;
+        line-height: 1.2 !important;
+        margin: 28px auto 28px auto !important;
+        padding: 0 6px;
         white-space: normal;
         text-align: center;
+    }
+
+    body > br {
+        display: none;
     }
 
     hr {
@@ -415,7 +414,9 @@ hr {
         white-space: nowrap;
     }
 
-    a[href*="twitter.com/GamerHack93"] {
+    a[href*="twitter.com/GamerHack93"],
+    a[href*="twitter.com/_AlAzif"],
+    a[href*="x.com/Kameleonre_"] {
         margin-left: 3px !important;
         margin-right: 3px !important;
     }
