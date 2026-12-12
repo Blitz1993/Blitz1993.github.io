@@ -239,16 +239,16 @@ hr {
 /* Solo móviles en vertical: PS4 y PC no se ven afectados */
 @media (orientation: portrait) {
 
-    /* Nube superior con altura fija (como en PC) en vez de % de pantalla */
+    /* Nube superior: mismas proporciones que en PC (15% de ~780px = ~117px) */
     body {
-        background-size: 100% 100%, 100% 110px;
+        background-size: 100% 100%, 100% 780px;
         background-position: center top, center top;
         background-repeat: no-repeat, no-repeat;
     }
 
-    /* Ondas con proporción correcta, sin estirarlas */
+    /* Ondas completas, sin recortar, detrás de los botones */
     body::before {
-        background-size: 120% 58vw;
-        background-position: center center;
+        background-size: 100% 58vw;
+        background-position: center 4vw;
     }
 }
