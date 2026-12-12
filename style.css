@@ -235,3 +235,20 @@ hr {
     border-color: #f0b944;
     box-shadow: 0 0 12px rgba(210, 145, 20, 0.4);
 }
+
+/* Solo móviles en vertical: PS4 y PC no se ven afectados */
+@media (orientation: portrait) {
+
+    /* Nube superior con altura fija (como en PC) en vez de % de pantalla */
+    body {
+        background-size: 100% 100%, 100% 110px;
+        background-position: center top, center top;
+        background-repeat: no-repeat, no-repeat;
+    }
+
+    /* Ondas con proporción correcta, sin estirarlas */
+    body::before {
+        background-size: 120% 58vw;
+        background-position: center center;
+    }
+}
