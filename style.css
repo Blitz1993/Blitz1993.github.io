@@ -284,8 +284,20 @@ hr {
         opacity: 1;
     }
 
+    body > h1 {
+        font-size: 9px !important;
+        line-height: 1.2;
+        margin: 4px auto !important;
+        padding: 0 4px;
+    }
+
+    body > br {
+        display: none;
+    }
+
     #msgs.page-title,
-    #msgs {
+    #msgs,
+    h1#msgs {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -295,7 +307,7 @@ hr {
         box-sizing: border-box;
         font-size: 8.5px !important;
         line-height: 1.1;
-        margin: 2px auto 3px auto !important;
+        margin: 6px auto !important;
         padding: 0 4px;
         white-space: normal;
         text-align: center;
