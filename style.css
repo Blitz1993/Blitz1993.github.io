@@ -16,42 +16,18 @@ body {
     overflow: hidden;
     background-color: #080809;
     background-image:
-        /* circulos (luces bokeh) */
-        radial-gradient(circle 9vw at 18% 70%, rgba(120, 16, 38, 0.18) 84%, transparent),
-        radial-gradient(circle 5vw at 31% 24%, rgba(200, 32, 66, 0.34) 84%, transparent),
-        radial-gradient(circle 6vw at 73% 31%, rgba(140, 19, 44, 0.22) 84%, transparent),
-        radial-gradient(circle 4.4vw at 85% 63%, rgba(210, 34, 68, 0.38) 84%, transparent),
-        /* centro: dos circulos y un resplandor suave */
-        radial-gradient(circle 3.6vw at 40% 45%, rgba(190, 30, 62, 0.3) 84%, transparent),
-        radial-gradient(circle 6.5vw at 59% 49%, rgba(150, 20, 46, 0.24) 84%, transparent),
-        radial-gradient(circle 28vw at 50% 52%, rgba(125, 17, 40, 0.32), transparent),
-        /* nebulosa vino: esquina inferior izquierda (mas corta hacia la derecha) */
-        radial-gradient(ellipse 18% 34% at 2% 100%, rgba(190, 30, 62, 0.5), rgba(150, 20, 46, 0.2) 55%, transparent),
-        radial-gradient(ellipse 38% 60% at 0 100%, rgba(150, 20, 45, 0.45), rgba(105, 14, 33, 0.2) 40%, transparent),
-        /* nebulosa vino: esquina inferior derecha */
-        radial-gradient(ellipse 36% 42% at 100% 100%, rgba(150, 20, 46, 0.36), rgba(80, 11, 26, 0.14) 55%, transparent),
-        /* sombras laterales */
-        linear-gradient(
-            90deg,
-            #080809 0%,
-            rgba(8, 8, 9, 0.85) 8%,
-            rgba(8, 8, 9, 0) 22%,
-            rgba(8, 8, 9, 0) 78%,
-            rgba(8, 8, 9, 0.85) 92%,
-            #080809 100%
-        ),
-        /* nube superior (hr) */
-        linear-gradient(
-            180deg,
-            rgba(155, 20, 45, 0.48) 0%,
-            rgba(130, 16, 37, 0.34) 3.4%,
-            rgba(95, 12, 28, 0.20) 6.8%,
-            rgba(58, 8, 17, 0.09) 10.1%,
-            rgba(26, 4, 10, 0.03) 12.8%,
-            rgba(8, 8, 9, 0) 15%
-        );
+        radial-gradient(circle 3.6vw at 75% 29%, rgba(155, 22, 48, 0.16) 84%, transparent 85%),
+        radial-gradient(circle 4.8vw at 22% 72%, rgba(140, 19, 44, 0.14) 84%, transparent 85%),
+        radial-gradient(circle 3vw at 40% 45%, rgba(190, 30, 62, 0.20) 84%, transparent 85%),
+        radial-gradient(circle 5.2vw at 62% 62%, rgba(210, 34, 68, 0.14) 84%, transparent 85%),
+        radial-gradient(circle 26vw at 50% 52%, rgba(125, 17, 40, 0.26), transparent 100%),
+        /* nebulosa inferior izquierda aligerada (un solo tramo hasta transparent) */
+        radial-gradient(ellipse 42% 62% at 0 100%, rgba(150, 20, 45, 0.48), transparent 76%),
+        /* nebulosa superior derecha aligerada (un solo tramo hasta transparent) */
+        radial-gradient(ellipse 34% 44% at 100% 0%, rgba(150, 20, 45, 0.34), transparent 72%);
     background-position: center top;
     background-repeat: no-repeat;
+    transform: translateZ(0);
     color: white;
     font-family: "Segoe UI", Arial, Helvetica, sans-serif;
 }
@@ -157,10 +133,6 @@ hr {
     margin-right: 5px;
     border: 1px solid #17619a;
     border-radius: 5px;
-    box-shadow:
-        0 3px 8px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    transition: background 0.25s, border-color 0.25s;
     cursor: pointer;
 }
 
@@ -171,7 +143,6 @@ hr {
         #004b91 100%
     );
     border-color: #268bd0;
-    box-shadow: 0 0 12px rgba(0, 105, 217, 0.4);
 }
 
 .btn:active {
@@ -194,7 +165,6 @@ hr {
         #106510 100%
     );
     border-color: #40bd40;
-    box-shadow: 0 0 12px rgba(30, 150, 30, 0.4);
 }
 
 .btn-alt {
@@ -213,7 +183,6 @@ hr {
         #8f2308 100%
     );
     border-color: #e56a3c;
-    box-shadow: 0 0 12px rgba(190, 55, 15, 0.4);
 }
 
 .btn-multi {
@@ -232,12 +201,4 @@ hr {
         #a96b08 100%
     );
     border-color: #f0b944;
-    box-shadow: 0 0 12px rgba(210, 145, 20, 0.4);
-}
-
-@media (orientation: portrait) {
-
-    body {
-        background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 780px;
-    }
 }
