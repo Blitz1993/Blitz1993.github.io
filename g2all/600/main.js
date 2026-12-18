@@ -38,6 +38,7 @@ function setMsgs(text, color) {
   if (!m) return;
   m.innerHTML = text;
   if (color) m.style.color = color;
+  else m.style.color = '';
 }
 
 function hostOk() {
@@ -58,7 +59,7 @@ window.onerror = function (message, source, line, column, error) {
     msg += `\n@${source}:${line}:${column}`;
   }
   logger.error(msg);
-  hostFail();
+  // Do not hostFail here: OOM dialogs often fire onerror while a retry can still succeed.
   return true;
 };
 
@@ -69,7 +70,6 @@ window.onunhandledrejection = function (event) {
     msg += `\n${err.stack}`;
   }
   logger.error(msg);
-  hostFail();
 };
 
 function load_script(src) {
@@ -93,19 +93,30 @@ async function load_file(src) {
   return new Uint8Array(buf);
 }
 
+function sleep(ms) {
+  return new Promise(function (r) {
+    setTimeout(r, ms);
+  });
+}
+
+// Soft GC nudge: allocate then drop so WebKit may reclaim before a retry.
+function nudgeGC() {
+  try {
+    var junk = [];
+    for (var i = 0; i < 32; i++) junk.push(new ArrayBuffer(0x10000));
+    junk = null;
+  } catch (e) {}
+}
+
 async function main() {
   try {
-    // WebKitty barebone starts on window.onload so the page (fonts/CSS/images)
-    // settles before CSSFontFace UAF. Starting mid-load on a busy host page is
-    // what turns into PS4 "insufficient memory".
+    // Wait for full page load so CSS/SVG paint and fonts settle before UAF.
     await new Promise(function (r) {
       if (document.readyState === 'complete') r();
       else window.addEventListener('load', r, { once: true });
     });
-    // Extra settle time (similar role to WebKitty auto-JB countdown / onload gap)
-    await new Promise(function (r) {
-      setTimeout(r, 2500);
-    });
+    // Extra settle: reduces intermittent OOM on 6.xx busy host pages.
+    await sleep(5000);
 
     setMsgs('Loading GoldHEN v2.4b19... Please Wait');
 
@@ -113,9 +124,35 @@ async function main() {
     version.init();
     await load_impl();
 
-    setMsgs('Loading GoldHEN v2.4b19... (userland)');
+    // Userland UAF is probabilistic on 6.xx. Retry a few times instead of
+    // failing hard on the first heap miss / soft OOM dialog.
+    var userlandOk = false;
+    var lastErr = null;
+    var maxTries = 3;
+
     await load_script('600/ps4/userland.js');
-    await userland_main();
+
+    for (var tryN = 1; tryN <= maxTries; tryN++) {
+      try {
+        setMsgs(
+          tryN === 1
+            ? 'Loading GoldHEN v2.4b19... (userland)'
+            : 'Loading GoldHEN v2.4b19... (userland retry ' + tryN + ')',
+        );
+        await userland_main();
+        userlandOk = true;
+        break;
+      } catch (e) {
+        lastErr = e;
+        logger.error('userland try ' + tryN + ': ' + ((e && e.message) || String(e)));
+        nudgeGC();
+        if (tryN < maxTries) await sleep(1500);
+      }
+    }
+
+    if (!userlandOk) {
+      throw lastErr || new Error('userland failed');
+    }
 
     setMsgs('Loading GoldHEN v2.4b19... (kernel)');
     await load_script('600/kernel.js');
@@ -128,7 +165,7 @@ async function main() {
 
 logger.init();
 
-// Do not call main() during parse — schedule after current turn so body exists
+// Schedule after current turn so body/#msgs exist before first setMsgs.
 setTimeout(function () {
   main();
 }, 0);
